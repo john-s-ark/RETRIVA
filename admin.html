@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Retriva Admin Panel</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+            color:#222;
+        }
+
+        /* HEADER */
+
+        header{
+            width:100%;
+            background:white;
+            padding:18px 70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,0.05);
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+
+        .logo-btn{
+            border:none;
+            background:none;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            cursor:pointer;
+        }
+
+        .logo-btn img{
+            width:55px;
+            height:55px;
+            border-radius:50%;
+            object-fit:cover;
+        }
+
+        .logo-text{
+            font-size:28px;
+            font-weight:bold;
+            color:#111827;
+        }
+
+        .admin-badge{
+            background:#2563eb;
+            color:white;
+            padding:10px 20px;
+            border-radius:10px;
+            font-weight:bold;
+        }
+
+        /* SIDEBAR PANEL */
+
+        .dashboard-panel{
+            position:fixed;
+            top:0;
+            left:-320px;
+            width:300px;
+            height:100vh;
+            background:white;
+            padding:30px 20px;
+            box-shadow:10px 0 30px rgba(0,0,0,0.15);
+            transition:0.4s;
+            z-index:999;
+
+            /* SCROLL */
+            overflow-y:auto;
+            scrollbar-width:thin;
+        }
+
+        .dashboard-panel.active{
+            left:0;
+        }
+
+        /* CUSTOM SCROLLBAR */
+
+        .dashboard-panel::-webkit-scrollbar{
+            width:8px;
+        }
+
+        .dashboard-panel::-webkit-scrollbar-track{
+            background:#f1f1f1;
+            border-radius:10px;
+        }
+
+        .dashboard-panel::-webkit-scrollbar-thumb{
+            background:#2563eb;
+            border-radius:10px;
+        }
+
+        .dashboard-panel::-webkit-scrollbar-thumb:hover{
+            background:#1d4ed8;
+        }
+
+        .dashboard-logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .dashboard-logo img{
+            width:100px;
+            border-radius:50%;
+        }
+
+        .dashboard-panel h2{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .dashboard-item{
+            background:#f3f6ff;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:12px;
+            cursor:pointer;
+            transition:0.3s;
+            font-weight:bold;
+        }
+
+        .dashboard-item:hover{
+            background:#2563eb;
+            color:white;
+        }
+
+        /* MAIN */
+
+        .main{
+            padding:50px 70px;
+        }
+
+        .title{
+            margin-bottom:35px;
+        }
+
+        .title h1{
+            font-size:42px;
+            color:#111827;
+        }
+
+        .title p{
+            margin-top:10px;
+            color:gray;
+        }
+
+        /* STATS */
+
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:25px;
+            margin-bottom:50px;
+        }
+
+        .stat-card{
+            background:white;
+            padding:25px;
+            border-radius:18px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.05);
+            transition:0.3s;
+        }
+
+        .stat-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .stat-card h2{
+            color:#666;
+            margin-bottom:15px;
+            font-size:20px;
+        }
+
+        .stat-card p{
+            font-size:38px;
+            font-weight:bold;
+            color:#2563eb;
+        }
+
+        /* TABLE */
+
+        .table-box{
+            background:white;
+            padding:25px;
+            border-radius:18px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .table-box h2{
+            margin-bottom:25px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th{
+            background:#2563eb;
+            color:white;
+            padding:15px;
+            text-align:left;
+        }
+
+        table td{
+            padding:15px;
+            border-bottom:1px solid #ddd;
+        }
+
+        .lost{
+            color:red;
+            font-weight:bold;
+        }
+
+        .found{
+            color:green;
+            font-weight:bold;
+        }
+
+        .btn{
+            border:none;
+            padding:10px 18px;
+            border-radius:8px;
+            cursor:pointer;
+            color:white;
+            margin-right:8px;
+        }
+
+        .approve{
+            background:#16a34a;
+        }
+
+        .delete{
+            background:#dc2626;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:1000px){
+
+            .stats{
+                grid-template-columns:repeat(2,1fr);
+            }
+
+        }
+
+        @media(max-width:700px){
+
+            header{
+                padding:20px;
+            }
+
+            .main{
+                padding:30px;
+            }
+
+            .stats{
+                grid-template-columns:1fr;
+            }
+
+            table{
+                font-size:14px;
+            }
+
+            .title h1{
+                font-size:32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <button class="logo-btn"
+                id="menuBtn">
+
+            <img src="logo.png">
+
+            <div class="logo-text">
+                Retriva
+            </div>
+
+        </button>
+
+        <div class="admin-badge">
+            ADMIN PANEL
+        </div>
+
+    </header>
+
+    <!-- SIDEBAR -->
+
+    <div class="dashboard-panel"
+         id="dashboard">
+
+        <div class="dashboard-logo">
+
+            <img src="logo.png">
+
+        </div>
+
+        <h2>Admin Dashboard</h2>
+
+        <div class="dashboard-item">
+            <a href="admin.html" style="color:inherit; text-decoration:none;">
+                Dashboard
+            </a>
+        </div>
+
+        <div class="dashboard-item">
+            
+            <a href="admin-analaytics.html" style="color:inherit; text-decoration:none;">
+                 Reports
+            </a>
+        </div>
+
+        <div class="dashboard-item">
+            <a href="admin-lost.html" style="color:inherit; text-decoration:none;">
+                Lost Items
+            </a>
+        </div>
+
+        <div class="dashboard-item">
+            <a href="admin-found.html" style="color:inherit; text-decoration:none;">
+                Found Items
+            </a>
+        </div>
+
+        <div class="dashboard-item">
+            <a href="admin-userlist.html" style="color:inherit; text-decoration:none;">
+                Users
+            </a>
+        </div>
+
+        <div class="dashboard-item">
+            <a href="admin-claim.html" style="color:inherit; text-decoration:none;">
+                Claim Requests
+            </a>
+        </div>
+
+        <div class="dashboard-item">
+            <a href="admin-notification.html" style="color:inherit; text-decoration:none;">
+            Notifications
+            </a>
+        </div>
+
+        <div class="dashboard-item">
+            <a href="admin-setting.html" style="color:inherit; text-decoration:none;">
+                Settings
+            </a>
+        </div>
+
+
+        <div class="dashboard-item">
+            Logout
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <div class="title">
+
+            <h1>
+                Welcome Admin
+            </h1>
+
+            <p>
+                Manage lost and found reports,
+                users, and claim requests.
+            </p>
+
+        </div>
+
+        <!-- STATS -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <h2>Total Reports</h2>
+
+                <p>0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>Lost Items</h2>
+
+                <p>0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>Found Items</h2>
+
+                <p>0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>Returned Items</h2>
+
+                <p>0</p>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-box">
+
+            <h2>Recent Reports</h2>
+
+            <table>
+
+                <tr>
+
+                    <th>Item</th>
+
+                    <th>Location</th>
+
+                    <th>Status</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+                <tr>
+
+                    <td>Black Wallet</td>
+
+                    <td>City Mall</td>
+
+                    <td class="lost">
+                        LOST
+                    </td>
+
+                    <td>
+
+                        <button class="btn approve">
+                            Approve
+                        </button>
+
+                        <button class="btn delete">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>iPhone 13</td>
+
+                    <td>Bus Stop</td>
+
+                    <td class="found">
+                        FOUND
+                    </td>
+
+                    <td>
+
+                        <button class="btn approve">
+                            Approve
+                        </button>
+
+                        <button class="btn delete">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Blue Backpack</td>
+
+                    <td>Railway Station</td>
+
+                    <td class="lost">
+                        LOST
+                    </td>
+
+                    <td>
+
+                        <button class="btn approve">
+                            Approve
+                        </button>
+
+                        <button class="btn delete">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const dashboard =
+            document.getElementById("dashboard");
+
+        menuBtn.onclick = function(){
+
+            dashboard.classList.toggle("active");
+
+        }
+
+        document.addEventListener("click",
+        function(event){
+
+            if(
+                !dashboard.contains(event.target)
+                &&
+                !menuBtn.contains(event.target)
+            ){
+
+                dashboard.classList.remove("active");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

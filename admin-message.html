@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Retriva Admin - Contact Messages</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+header{
+background:#111827;
+color:white;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.back-btn{
+background:#2563eb;
+color:white;
+text-decoration:none;
+padding:10px 18px;
+border-radius:8px;
+}
+
+.container{
+width:95%;
+max-width:1400px;
+margin:40px auto;
+}
+
+h1{
+margin-bottom:20px;
+color:#111827;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:15px;
+text-align:left;
+}
+
+td{
+padding:15px;
+border-bottom:1px solid #e5e7eb;
+}
+
+tr:hover{
+background:#f9fafb;
+}
+
+.btn{
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+color:white;
+margin-right:5px;
+}
+
+.view-btn{
+background:#2563eb;
+}
+
+.reply-btn{
+background:#10b981;
+}
+
+.delete-btn{
+background:#ef4444;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:25px;
+width:500px;
+border-radius:10px;
+}
+
+.modal-content h2{
+margin-bottom:15px;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:10px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:6px;
+resize:none;
+}
+
+.send-btn{
+margin-top:10px;
+background:#10b981;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.close-btn{
+background:#ef4444;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+margin-left:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+Retriva Admin
+</div>
+
+<a href="admin.html" class="back-btn">
+Dashboard
+</a>
+
+</header>
+
+<div class="container">
+
+<h1>User Contact Messages</h1>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Subject</th>
+<th>Date</th>
+<th>Actions</th>
+</tr>
+
+<tr>
+
+<td>MSG001</td>
+<td>John Doe</td>
+<td>john@gmail.com</td>
+<td>Lost Wallet Help</td>
+<td>30-05-2026</td>
+
+<td>
+
+<button class="btn view-btn"
+onclick="viewMessage(
+'John Doe',
+'john@gmail.com',
+'I lost my wallet near the bus stand. Please help me find it.'
+)">
+View
+</button>
+
+<button class="btn reply-btn"
+onclick="replyMessage('john@gmail.com')">
+Reply
+</button>
+
+<button class="btn delete-btn"
+onclick="deleteMessage(this)">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>MSG002</td>
+<td>Priya</td>
+<td>priya@gmail.com</td>
+<td>Claim Status</td>
+<td>29-05-2026</td>
+
+<td>
+
+<button class="btn view-btn"
+onclick="viewMessage(
+'Priya',
+'priya@gmail.com',
+'Can you update me about my claim request status?'
+)">
+View
+</button>
+
+<button class="btn reply-btn"
+onclick="replyMessage('priya@gmail.com')">
+Reply
+</button>
+
+<button class="btn delete-btn"
+onclick="deleteMessage(this)">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- View Message Modal -->
+
+<div class="modal" id="messageModal">
+
+<div class="modal-content">
+
+<h2>Message Details</h2>
+
+<p><strong>Name:</strong> <span id="userName"></span></p>
+
+<p><strong>Email:</strong> <span id="userEmail"></span></p>
+
+<br>
+
+<p id="userMessage"></p>
+
+<br>
+
+<button class="close-btn"
+onclick="closeMessageModal()">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- Reply Modal -->
+
+<div class="modal" id="replyModal">
+
+<div class="modal-content">
+
+<h2>Reply to User</h2>
+
+<p>
+Sending reply to:
+<b id="replyEmail"></b>
+</p>
+
+<textarea
+id="replyText"
+placeholder="Type your reply here...">
+</textarea>
+
+<br>
+
+<button class="send-btn"
+onclick="sendReply()">
+
+Send Reply
+
+</button>
+
+<button class="close-btn"
+onclick="closeReplyModal()">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function viewMessage(
+name,
+email,
+message
+){
+
+document.getElementById("userName").innerText =
+name;
+
+document.getElementById("userEmail").innerText =
+email;
+
+document.getElementById("userMessage").innerText =
+message;
+
+document.getElementById("messageModal").style.display =
+"flex";
+
+}
+
+function closeMessageModal(){
+
+document.getElementById("messageModal").style.display =
+"none";
+
+}
+
+function replyMessage(email){
+
+document.getElementById("replyEmail").innerText =
+email;
+
+document.getElementById("replyModal").style.display =
+"flex";
+
+}
+
+function closeReplyModal(){
+
+document.getElementById("replyModal").style.display =
+"none";
+
+}
+
+function sendReply(){
+
+let reply =
+document.getElementById("replyText").value;
+
+if(reply == ""){
+
+alert("Please enter a reply.");
+
+return;
+
+}
+
+alert("Reply Sent Successfully!");
+
+document.getElementById("replyText").value = "";
+
+closeReplyModal();
+
+}
+
+function deleteMessage(button){
+
+if(confirm("Delete this message?")){
+
+button.parentElement.parentElement.remove();
+
+}
+
+}
+
+window.onclick = function(event){
+
+if(event.target ==
+document.getElementById("messageModal")){
+
+closeMessageModal();
+
+}
+
+if(event.target ==
+document.getElementById("replyModal")){
+
+closeReplyModal();
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retriva - Lost & Found</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+            color:#222;
+        }
+
+        /* HEADER */
+
+        header{
+            width:100%;
+            background:white;
+            padding:18px 70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,0.05);
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+
+        .logo-btn{
+            border:none;
+            background:none;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            cursor:pointer;
+        }
+
+        .logo-btn img{
+            width:55px;
+            height:55px;
+            border-radius:50%;
+            object-fit:cover;
+        }
+
+        .logo-text{
+            font-size:28px;
+            font-weight:bold;
+            color:#111827;
+        }
+
+        nav a{
+            text-decoration:none;
+            margin:0 15px;
+            color:#555;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#2563eb;
+        }
+
+        .login-btn{
+            padding:12px 24px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            border-radius:10px;
+            cursor:pointer;
+            font-weight:bold;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .login-btn:hover{
+            background:#1d4ed8;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard-panel{
+            position:fixed;
+            top:0;
+            left:-350px;
+            width:320px;
+            height:100%;
+            background:white;
+            padding:30px 20px;
+            box-shadow:10px 0 30px rgba(0,0,0,0.15);
+            transition:0.4s;
+            z-index:999;
+        }
+
+        .dashboard-panel.active{
+            left:0;
+        }
+
+        .dashboard-logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .dashboard-logo img{
+            width:100px;
+            border-radius:50%;
+        }
+
+        .dashboard-panel h2{
+            text-align:center;
+            margin-bottom:30px;
+            color:#111827;
+        }
+
+        .dashboard-item{
+            background:#f3f6ff;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:12px;
+            cursor:pointer;
+            transition:0.3s;
+            font-weight:bold;
+        }
+
+        .dashboard-item:hover{
+            background:#2563eb;
+            color:white;
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+            width:100%;
+            padding:70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:40px;
+        }
+
+        .hero-text{
+            width:50%;
+        }
+
+        .hero-text h1{
+            font-size:55px;
+            line-height:70px;
+            margin-bottom:20px;
+        }
+
+        .hero-text span{
+            color:#2563eb;
+        }
+
+        .hero-text p{
+            color:#666;
+            line-height:28px;
+            margin-bottom:30px;
+            font-size:17px;
+        }
+
+        .search-box{
+            display:flex;
+            gap:12px;
+            margin-bottom:30px;
+        }
+
+        .search-box input{
+            width:70%;
+            padding:15px;
+            border:1px solid #ddd;
+            border-radius:10px;
+            outline:none;
+            font-size:15px;
+        }
+
+        .search-box button{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:15px 25px;
+            border-radius:10px;
+            cursor:pointer;
+        }
+
+        .buttons{
+            display:flex;
+            gap:20px;
+        }
+
+        .btn1,
+        .btn2{
+            border:none;
+            padding:15px 28px;
+            border-radius:12px;
+            cursor:pointer;
+            color:white;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        .btn1{
+            background:#2563eb;
+        }
+
+        .btn2{
+            background:#16a34a;
+        }
+
+        .btn1:hover,
+        .btn2:hover{
+            transform:scale(1.05);
+        }
+
+        .hero-image{
+            width:50%;
+            text-align:center;
+        }
+
+        .hero-image img{
+            width:85%;
+        }
+
+        /* SECTION */
+
+        .section{
+            padding:0 70px 70px;
+        }
+
+        .section-title{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:25px;
+        }
+
+        .section-title h2{
+            font-size:30px;
+        }
+
+        .section-title a{
+            color:#2563eb;
+            text-decoration:none;
+        }
+
+        /* CARDS */
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            padding:18px;
+            border-radius:18px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.05);
+            transition:0.3s;
+            cursor:pointer;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+        }
+
+        .card img{
+            width:100%;
+            height:180px;
+            object-fit:cover;
+            border-radius:12px;
+        }
+
+        .card h3{
+            margin-top:15px;
+        }
+
+        .card p{
+            margin-top:8px;
+            color:gray;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            header{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            .hero{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .hero-text,
+            .hero-image{
+                width:100%;
+            }
+
+            .search-box{
+                justify-content:center;
+            }
+
+            .buttons{
+                justify-content:center;
+            }
+
+            .cards{
+                grid-template-columns:repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:600px){
+
+            .cards{
+                grid-template-columns:1fr;
+            }
+
+            .hero{
+                padding:30px;
+            }
+
+            .section{
+                padding:30px;
+            }
+
+            .hero-text h1{
+                font-size:40px;
+                line-height:55px;
+            }
+        }
+        .search-box a{
+          text-decoration: none;
+          color: white;
+        }
+        .dashboard-item{
+          text-decoration: none;
+        }
+        .dashboard-item a{
+          text-decoration: none;
+          color: inherit;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <button class="logo-btn" id="menuBtn">
+
+            <img src="logo.png" alt="Retriva Logo">
+
+            <div class="logo-text">Retriva</div>
+
+        </button>
+
+        <nav>
+
+            <a href="index.html" onclick="showMessage('Home Page Opened')">
+                Home
+            </a>
+
+            <a href="browse.html" onclick="showMessage('Browsing Items')">
+                Browse Items
+            </a>
+
+            <a href="lost.html" onclick="showMessage('Report Lost Page')">
+                Report Lost
+            </a>
+
+            <a href="found.html" onclick="showMessage('Report Found Page')">
+                Report Found
+            </a>
+
+            <a href="about.html" onclick="showMessage('About Retriva')">
+                About
+            </a>
+
+        </nav>
+
+        <a href="login.html" class="login-btn"
+           onclick="showMessage('Login Page Opened')">
+
+            Login
+
+        </a>
+
+    </header>
+
+    <!-- DASHBOARD -->
+
+<div class="dashboard-panel" id="dashboard">
+
+    <div class="dashboard-logo">
+        <img src="logo.png" alt="Retriva Logo">
+    </div>
+
+    <h2>Retriva Dashboard</h2>
+
+    <div class="dashboard-item">
+        <a href="dash.html" onclick="showMessage('Dashboard Opened')">
+            Dashboard
+        </a>
+    </div>
+
+    <div class="dashboard-item">
+        <a href="lostlist.html" onclick="showMessage('Lost Items Opened')">
+            Lost Items
+        </a>
+    </div>
+
+    <div class="dashboard-item">
+        <a href="foundlist.html" onclick="showMessage('Found Items Opened')">
+            Found Items
+        </a>
+    </div>
+
+    <div class="dashboard-item">
+        <a href="notification.html" onclick="showMessage('Notifications Opened')">
+            Notifications
+        </a>
+    </div>
+
+    <div class="dashboard-item">
+        <a href="uprofile.html" onclick="showMessage('Profile Opened')">
+            Profile
+        </a>
+    </div>
+
+</div>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+
+                Lost Something? <br>
+
+                Let’s <span>Retriva</span> It.
+
+            </h1>
+
+            <p>
+
+                A community platform helping users report,
+                search, and recover lost items quickly and safely.
+
+            </p>
+
+            <div class="search-box">
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search lost items...">
+
+                <button onclick="searchItem()">
+                  <a href="browse.html">
+
+                    Search
+                    </a>
+                </button>
+
+            </div>
+
+            <div class="buttons">
+              <a href="lost.html">
+                <button class="btn1"
+                        onclick="showMessage('Report Lost Item Page Opened')">
+
+                    Report Lost Item
+
+                </button>
+                </a>
+                <a href="found.html">
+                <button class="btn2"
+                        onclick="showMessage('Report Found Item Page Opened')">
+                    
+                    Report Found Item
+
+                </button>
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="logbc.png">
+
+        </div>
+
+    </section>
+
+    <!-- RECENT ITEMS -->
+
+    <section class="section">
+
+        <div class="section-title">
+
+            <h2>Recent Items</h2>
+
+            <a href="#"
+               onclick="showMessage('Viewing All Items')">
+
+                View All
+
+            </a>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card"
+                 onclick="showMessage('Black Wallet Details Opened')">
+
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+
+                <h3>Black Wallet</h3>
+
+                <p>Lost near City Mall</p>
+
+            </div>
+
+            <div class="card"
+                 onclick="showMessage('iPhone Details Opened')">
+
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+
+                <h3>iPhone</h3>
+
+                <p>Found at Bus Stop</p>
+
+            </div>
+
+            <div class="card"
+                 onclick="showMessage('Backpack Details Opened')">
+
+                <img src="https://images.unsplash.com/photo-1581605405669-fcdf81165afa">
+
+                <h3>Blue Backpack</h3>
+
+                <p>Lost in Railway Station</p>
+
+            </div>
+
+            <div class="card"
+                 onclick="showMessage('AirPods Details Opened')">
+
+                <img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8">
+
+                <h3>AirPods</h3>
+
+                <p>Found in Coffee Shop</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        // DASHBOARD TOGGLE
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const dashboard =
+            document.getElementById("dashboard");
+
+        menuBtn.onclick = function () {
+
+            dashboard.classList.toggle("active");
+
+        }
+
+        // CLOSE PANEL
+
+        function closePanel() {
+
+            dashboard.classList.remove("active");
+
+        }
+
+        // BUTTON ACTIONS
+
+        function showMessage(message) {
+
+            alert(message);
+
+            closePanel();
+
+        }
+
+        // SEARCH FUNCTION
+
+        function searchItem() {
+
+            let value =
+                document.getElementById("searchInput").value;
+
+            if (value == "") {
+
+                alert("Please enter something to search");
+
+            }
+
+            else {
+
+                alert("Searching for: " + value);
+
+            }
+
+            closePanel();
+
+        }
+
+        // CLICK OUTSIDE TO CLOSE
+
+        document.addEventListener("click",
+        function(event){
+
+            if(
+                !dashboard.contains(event.target)
+                &&
+                !menuBtn.contains(event.target)
+            ){
+
+                dashboard.classList.remove("active");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

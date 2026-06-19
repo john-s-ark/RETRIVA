@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Retriva - Notifications</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+        }
+
+        header{
+            background:white;
+            padding:20px 50px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo{
+            font-size:30px;
+            font-weight:bold;
+            color:#2563eb;
+        }
+
+        .back-btn{
+            text-decoration:none;
+            background:#2563eb;
+            color:white;
+            padding:10px 20px;
+            border-radius:8px;
+        }
+
+        .container{
+            width:90%;
+            max-width:1000px;
+            margin:40px auto;
+        }
+
+        .page-title{
+            margin-bottom:25px;
+            color:#111827;
+        }
+
+        .notification{
+
+            background:white;
+
+            padding:20px;
+
+            margin-bottom:15px;
+
+            border-radius:12px;
+
+            box-shadow:0 3px 12px rgba(0,0,0,0.06);
+
+            border-left:5px solid #2563eb;
+
+        }
+
+        .notification h3{
+            margin-bottom:8px;
+            color:#111827;
+        }
+
+        .notification p{
+            color:#6b7280;
+            line-height:1.6;
+        }
+
+        .date{
+            margin-top:10px;
+            font-size:13px;
+            color:#9ca3af;
+        }
+
+        .unread{
+            border-left:5px solid #f59e0b;
+        }
+
+        .empty-box{
+
+            background:white;
+
+            text-align:center;
+
+            padding:50px;
+
+            border-radius:12px;
+
+            box-shadow:0 3px 12px rgba(0,0,0,0.06);
+
+            display:none;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            Retriva
+        </div>
+
+        <a href="profile.html"
+           class="back-btn">
+
+            Back
+
+        </a>
+
+    </header>
+
+    <div class="container">
+
+        <h1 class="page-title">
+            My Notifications
+        </h1>
+
+        <!-- Notification 1 -->
+
+        <div class="notification unread">
+
+            <h3>Claim Status Updated</h3>
+
+            <p>
+                Your claim for the Black Wallet has been approved.
+                Please contact the finder to arrange collection.
+            </p>
+
+            <div class="date">
+                30 May 2026 • 10:30 AM
+            </div>
+
+        </div>
+
+        <!-- Notification 2 -->
+
+        <div class="notification">
+
+            <h3>Found Item Match</h3>
+
+            <p>
+                A newly reported item may match your lost backpack report.
+                Review the item details to verify.
+            </p>
+
+            <div class="date">
+                29 May 2026 • 04:20 PM
+            </div>
+
+        </div>
+
+        <!-- Notification 3 -->
+
+        <div class="notification">
+
+            <h3>Welcome to Retriva</h3>
+
+            <p>
+                Thank you for joining Retriva.
+                You can now report lost items, found items,
+                and submit claims.
+            </p>
+
+            <div class="date">
+                25 May 2026 • 09:00 AM
+            </div>
+
+        </div>
+
+        <!-- Empty State -->
+
+        <div class="empty-box"
+             id="emptyBox">
+
+            <h2>No Notifications</h2>
+
+            <p>
+                You currently have no notifications.
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const notifications =
+            document.querySelectorAll(".notification");
+
+        if(notifications.length === 0){
+
+            document.getElementById("emptyBox")
+            .style.display = "block";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

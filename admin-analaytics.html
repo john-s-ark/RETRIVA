@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Retriva Admin Analytics</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+header{
+background:#111827;
+color:white;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.back-btn{
+background:#2563eb;
+color:white;
+text-decoration:none;
+padding:10px 18px;
+border-radius:8px;
+}
+
+.container{
+width:95%;
+max-width:1400px;
+margin:40px auto;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.card h2{
+font-size:35px;
+color:#2563eb;
+margin-bottom:10px;
+}
+
+.card p{
+color:#666;
+}
+
+.chart-box{
+background:white;
+padding:20px;
+border-radius:12px;
+margin-bottom:30px;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.chart-box h3{
+margin-bottom:20px;
+}
+
+canvas{
+max-height:400px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+Retriva Analytics
+</div>
+
+<a href="admin.html" class="back-btn">
+Dashboard
+</a>
+
+</header>
+
+<div class="container">
+
+<div class="stats">
+
+<div class="card">
+<h2>250</h2>
+<p>Total Users</p>
+</div>
+
+<div class="card">
+<h2>180</h2>
+<p>Lost Items</p>
+</div>
+
+<div class="card">
+<h2>145</h2>
+<p>Found Items</p>
+</div>
+
+<div class="card">
+<h2>90%</h2>
+<p>Claim Success Rate</p>
+</div>
+
+</div>
+
+<div class="chart-box">
+
+<h3>Items Reported Over Time</h3>
+
+<canvas id="itemsChart"></canvas>
+
+</div>
+
+<div class="chart-box">
+
+<h3>Claim Success Rate</h3>
+
+<canvas id="claimChart"></canvas>
+
+</div>
+
+<div class="chart-box">
+
+<h3>Category Breakdown</h3>
+
+<canvas id="categoryChart"></canvas>
+
+</div>
+
+</div>
+
+<script>
+
+/* Items Over Time */
+
+new Chart(
+document.getElementById("itemsChart"),
+{
+type:"line",
+data:{
+labels:[
+"Jan",
+"Feb",
+"Mar",
+"Apr",
+"May",
+"Jun"
+],
+datasets:[
+{
+label:"Lost/Found Reports",
+data:[
+20,
+35,
+50,
+70,
+95,
+120
+],
+borderColor:"#2563eb",
+backgroundColor:"rgba(37,99,235,0.2)",
+fill:true
+}
+]
+}
+}
+);
+
+/* Claim Success */
+
+new Chart(
+document.getElementById("claimChart"),
+{
+type:"doughnut",
+data:{
+labels:[
+"Approved",
+"Rejected"
+],
+datasets:[
+{
+data:[
+90,
+10
+],
+backgroundColor:[
+"#10b981",
+"#ef4444"
+]
+}
+]
+}
+}
+);
+
+/* Category Breakdown */
+
+new Chart(
+document.getElementById("categoryChart"),
+{
+type:"bar",
+data:{
+labels:[
+"Mobile",
+"Wallet",
+"Bag",
+"Laptop",
+"Keys",
+"Others"
+],
+datasets:[
+{
+label:"Items",
+data:[
+55,
+30,
+40,
+20,
+15,
+10
+],
+backgroundColor:[
+"#2563eb",
+"#10b981",
+"#f59e0b",
+"#ef4444",
+"#8b5cf6",
+"#14b8a6"
+]
+}
+]
+}
+}
+);
+
+</script>
+
+</body>
+
+</html>

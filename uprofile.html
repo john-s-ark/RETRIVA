@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Retriva - Profile</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f1f5f9;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+
+            width:100%;
+
+            background:#0f172a;
+
+            padding:15px 40px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+        }
+
+        .logo{
+            color:white;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .nav-links a{
+
+            text-decoration:none;
+
+            color:white;
+
+            margin-left:20px;
+
+        }
+
+        .nav-links a:hover{
+            color:#38bdf8;
+        }
+
+        /* PROFILE */
+
+        .profile-container{
+
+            width:90%;
+            max-width:1100px;
+
+            margin:40px auto;
+
+            background:white;
+
+            border-radius:20px;
+
+            overflow:hidden;
+
+            box-shadow:0 4px 20px rgba(0,0,0,0.1);
+
+        }
+
+        /* COVER */
+
+        .cover{
+
+            width:100%;
+            height:250px;
+
+            background:linear-gradient(to right,#38bdf8,#2563eb);
+
+            position:relative;
+
+        }
+
+        /* PROFILE IMAGE */
+
+        .profile-image-box{
+
+            position:absolute;
+
+            left:50px;
+            bottom:-70px;
+
+        }
+
+        .profile-image{
+
+            width:160px;
+            height:160px;
+
+            border-radius:50%;
+
+            object-fit:cover;
+
+            border:6px solid white;
+
+            background:white;
+
+        }
+
+        .edit-image-section{
+            display:none;
+            margin-top:10px;
+        }
+
+        /* CONTENT */
+
+        .profile-content{
+            padding:100px 50px 40px;
+        }
+
+        .top-section{
+
+            display:flex;
+            justify-content:space-between;
+            flex-wrap:wrap;
+
+        }
+
+        .user-details{
+            width:70%;
+        }
+
+        .user-details h1{
+            margin-bottom:10px;
+            color:#0f172a;
+        }
+
+        .user-details p{
+            margin-bottom:10px;
+            color:#64748b;
+        }
+
+        /* INPUTS */
+
+        .profile-input{
+
+            width:100%;
+
+            padding:12px;
+
+            margin-bottom:15px;
+
+            border:1px solid #ccc;
+
+            border-radius:8px;
+
+            display:none;
+
+        }
+
+        /* BUTTONS */
+
+        .buttons{
+            margin-top:20px;
+        }
+
+        .btn{
+
+            padding:12px 20px;
+
+            border:none;
+
+            border-radius:8px;
+
+            cursor:pointer;
+
+            margin-right:10px;
+
+            color:white;
+
+        }
+
+        .edit-btn{
+            background:#38bdf8;
+        }
+
+        .save-btn{
+            background:#22c55e;
+            display:none;
+        }
+
+        .cancel-btn{
+            background:#ef4444;
+            display:none;
+        }
+
+        .logout-btn{
+            background:#0f172a;
+        }
+
+        /* STATS */
+
+        .stats{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(200px,1fr));
+
+            gap:20px;
+
+            margin-top:40px;
+
+        }
+
+        .stat-card{
+
+            background:#f8fafc;
+
+            padding:25px;
+
+            border-radius:15px;
+
+            text-align:center;
+
+        }
+
+        .stat-card h2{
+            color:#2563eb;
+            font-size:35px;
+            margin-bottom:10px;
+        }
+
+        /* REPORTS */
+
+        .reports{
+            margin-top:50px;
+        }
+
+        .reports h2{
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th,
+        table td{
+
+            padding:15px;
+
+            border-bottom:1px solid #ddd;
+
+            text-align:left;
+
+        }
+
+        table th{
+            background:#38bdf8;
+            color:white;
+        }
+
+        .status{
+
+            padding:6px 12px;
+
+            border-radius:20px;
+
+            color:white;
+
+            font-size:14px;
+
+        }
+
+        .pending{
+            background:orange;
+        }
+
+        .found{
+            background:green;
+        }
+
+        @media(max-width:768px){
+
+            .navbar{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .profile-image-box{
+
+                left:50%;
+
+                transform:translateX(-50%);
+
+            }
+
+            .profile-content{
+                padding:120px 20px 30px;
+            }
+
+            .top-section{
+                flex-direction:column;
+            }
+
+            .user-details{
+                width:100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- LOGIN CHECK -->
+
+    <script>
+
+        const isLoggedIn =
+            localStorage.getItem("isLoggedIn");
+
+        if(isLoggedIn !== "true"){
+
+            document.body.innerHTML = `
+
+                <div style="
+                    height:100vh;
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    flex-direction:column;
+                    font-family:Arial;
+                ">
+
+                    <h1>Please Login First</h1>
+
+                    <a href="login.html"
+                       style="
+                        margin-top:20px;
+                        text-decoration:none;
+                        background:#38bdf8;
+                        color:white;
+                        padding:12px 25px;
+                        border-radius:8px;
+                       ">
+
+                        Go To Login
+
+                    </a>
+
+                </div>
+
+            `;
+
+        }
+
+    </script>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            Retriva
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="browse.html">Browse</a>
+
+            <a href="report.html">Report</a>
+
+        </div>
+
+    </div>
+
+    <!-- PROFILE -->
+
+    <div class="profile-container">
+
+        <!-- COVER -->
+
+        <div class="cover">
+
+            <div class="profile-image-box">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                     class="profile-image"
+                     id="profileImage">
+
+                <div class="edit-image-section"
+                     id="editImageSection">
+
+                    <input type="file"
+                           id="imageInput"
+                           accept="image/*">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CONTENT -->
+
+        <div class="profile-content">
+
+            <div class="top-section">
+
+                <div class="user-details">
+
+                    <h1 id="nameText">
+                        User
+                    </h1>
+
+                    <input type="text"
+                           class="profile-input"
+                           id="nameInput">
+
+                    <p id="emailText">
+                        Email
+                    </p>
+
+                    <input type="email"
+                           class="profile-input"
+                           id="emailInput">
+
+                    <p id="aboutText">
+                        About: Retriva User
+                    </p>
+
+                    <textarea class="profile-input"
+                              id="aboutInput"
+                              rows="4">Retriva User</textarea>
+
+                </div>
+
+                <!-- BUTTONS -->
+
+                <div class="buttons">
+
+                    <button class="btn edit-btn"
+                            onclick="editProfile()">
+
+                        Edit Profile
+
+                    </button>
+
+                    <button class="btn save-btn"
+                            id="saveBtn"
+                            onclick="saveProfile()">
+
+                        Save
+
+                    </button>
+
+                    <button class="btn cancel-btn"
+                            id="cancelBtn"
+                            onclick="cancelEdit()">
+
+                        Cancel
+
+                    </button>
+
+                    <button class="btn logout-btn"
+                            onclick="logoutUser()">
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <h2>15</h2>
+
+                    <p>Lost Reports</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h2>8</h2>
+
+                    <p>Found Reports</p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h2>5</h2>
+
+                    <p>Resolved Cases</p>
+
+                </div>
+
+            </div>
+
+            <!-- REPORTS -->
+
+            <div class="reports">
+
+                <h2>My Reports</h2>
+
+                <table>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Item</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>1</td>
+
+                        <td>Wallet</td>
+
+                        <td>
+                            <span class="status pending">
+                                Pending
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>2</td>
+
+                        <td>Phone</td>
+
+                        <td>
+                            <span class="status found">
+                                Found
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // LOAD USER DATA
+
+        const user =
+            JSON.parse(
+                localStorage.getItem("loggedInUser")
+            );
+
+        if(user){
+
+            document.getElementById("nameText")
+            .innerText = user.username;
+
+            document.getElementById("nameInput")
+            .value = user.username;
+
+            document.getElementById("emailText")
+            .innerText = "Email: " + user.email;
+
+            document.getElementById("emailInput")
+            .value = user.email;
+
+        }
+
+        // IMAGE PREVIEW
+
+        const imageInput =
+            document.getElementById("imageInput");
+
+        const profileImage =
+            document.getElementById("profileImage");
+
+        imageInput.addEventListener("change", function(){
+
+            const file = this.files[0];
+
+            if(file){
+
+                const reader = new FileReader();
+
+                reader.onload = function(e){
+
+                    profileImage.src = e.target.result;
+
+                    localStorage.setItem(
+                        "profileImage",
+                        e.target.result
+                    );
+
+                }
+
+                reader.readAsDataURL(file);
+
+            }
+
+        });
+
+        // LOAD SAVED IMAGE
+
+        const savedImage =
+            localStorage.getItem("profileImage");
+
+        if(savedImage){
+
+            profileImage.src = savedImage;
+
+        }
+
+        // EDIT PROFILE
+
+        function editProfile(){
+
+            document.querySelectorAll(".profile-input")
+            .forEach(input => {
+
+                input.style.display = "block";
+
+            });
+
+            document.getElementById("editImageSection")
+            .style.display = "block";
+
+            document.getElementById("nameText")
+            .style.display = "none";
+
+            document.getElementById("emailText")
+            .style.display = "none";
+
+            document.getElementById("aboutText")
+            .style.display = "none";
+
+            document.querySelector(".edit-btn")
+            .style.display = "none";
+
+            document.getElementById("saveBtn")
+            .style.display = "inline-block";
+
+            document.getElementById("cancelBtn")
+            .style.display = "inline-block";
+
+        }
+
+        // SAVE PROFILE
+
+        function saveProfile(){
+
+            const updatedName =
+                document.getElementById("nameInput").value;
+
+            const updatedEmail =
+                document.getElementById("emailInput").value;
+
+            const updatedAbout =
+                document.getElementById("aboutInput").value;
+
+            document.getElementById("nameText")
+            .innerText = updatedName;
+
+            document.getElementById("emailText")
+            .innerText = "Email: " + updatedEmail;
+
+            document.getElementById("aboutText")
+            .innerText = "About: " + updatedAbout;
+
+            // UPDATE STORAGE
+
+            localStorage.setItem(
+
+                "loggedInUser",
+
+                JSON.stringify({
+
+                    username:updatedName,
+                    email:updatedEmail
+
+                })
+
+            );
+
+            cancelEdit();
+
+        }
+
+        // CANCEL EDIT
+
+        function cancelEdit(){
+
+            document.querySelectorAll(".profile-input")
+            .forEach(input => {
+
+                input.style.display = "none";
+
+            });
+
+            document.getElementById("editImageSection")
+            .style.display = "none";
+
+            document.getElementById("nameText")
+            .style.display = "block";
+
+            document.getElementById("emailText")
+            .style.display = "block";
+
+            document.getElementById("aboutText")
+            .style.display = "block";
+
+            document.querySelector(".edit-btn")
+            .style.display = "inline-block";
+
+            document.getElementById("saveBtn")
+            .style.display = "none";
+
+            document.getElementById("cancelBtn")
+            .style.display = "none";
+
+        }
+
+        // LOGOUT
+
+        function logoutUser(){
+
+            localStorage.removeItem("isLoggedIn");
+
+            localStorage.removeItem("loggedInUser");
+
+            alert("Logged Out Successfully!");
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

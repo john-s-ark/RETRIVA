@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>About Retriva</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+            color:#222;
+        }
+
+        /* HEADER */
+
+        header{
+            width:100%;
+            background:white;
+            padding:18px 70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,0.05);
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+
+        .logo-btn{
+            border:none;
+            background:none;
+            display:flex;
+            align-items:center;
+            gap:12px;
+            cursor:pointer;
+        }
+
+        .logo-btn img{
+            width:55px;
+            height:55px;
+            border-radius:50%;
+            object-fit:cover;
+        }
+
+        .logo-text{
+            font-size:28px;
+            font-weight:bold;
+            color:#111827;
+        }
+
+        nav a{
+            text-decoration:none;
+            margin:0 15px;
+            color:#555;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:#2563eb;
+        }
+
+        .login-btn{
+            padding:12px 24px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            border-radius:10px;
+            text-decoration:none;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .login-btn:hover{
+            background:#1d4ed8;
+        }
+
+        /* DASHBOARD */
+
+        .dashboard-panel{
+            position:fixed;
+            top:0;
+            left:-350px;
+            width:320px;
+            height:100%;
+            background:white;
+            padding:30px 20px;
+            box-shadow:10px 0 30px rgba(0,0,0,0.15);
+            transition:0.4s;
+            z-index:999;
+        }
+
+        .dashboard-panel.active{
+            left:0;
+        }
+
+        .dashboard-logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .dashboard-logo img{
+            width:100px;
+            border-radius:50%;
+        }
+
+        .dashboard-panel h2{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .dashboard-item{
+            background:#f3f6ff;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:12px;
+            cursor:pointer;
+            transition:0.3s;
+            font-weight:bold;
+        }
+
+        .dashboard-item:hover{
+            background:#2563eb;
+            color:white;
+        }
+
+        /* HERO */
+
+        .hero{
+            width:100%;
+            padding:70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:50px;
+        }
+
+        .hero-text{
+            width:50%;
+        }
+
+        .hero-text h1{
+            font-size:55px;
+            margin-bottom:20px;
+            line-height:70px;
+        }
+
+        .hero-text span{
+            color:#2563eb;
+        }
+
+        .hero-text p{
+            font-size:18px;
+            color:#666;
+            line-height:32px;
+        }
+
+        .hero-image{
+            width:50%;
+            text-align:center;
+        }
+
+        .hero-image img{
+            width:90%;
+        }
+
+        /* ABOUT SECTION */
+
+        .about-section{
+            padding:0 70px 70px;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:50px;
+        }
+
+        .section-title h2{
+            font-size:40px;
+            margin-bottom:10px;
+        }
+
+        .section-title p{
+            color:gray;
+            font-size:17px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:25px;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.05);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+        }
+
+        .card h3{
+            margin-bottom:15px;
+            color:#2563eb;
+        }
+
+        .card p{
+            color:#666;
+            line-height:28px;
+        }
+
+        /* MISSION */
+
+        .mission{
+            margin-top:70px;
+            background:white;
+            padding:50px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .mission h2{
+            margin-bottom:20px;
+            font-size:38px;
+        }
+
+        .mission p{
+            color:#666;
+            line-height:32px;
+            font-size:18px;
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:#111827;
+            color:white;
+            text-align:center;
+            padding:25px;
+            margin-top:60px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            header{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            .hero{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .hero-text,
+            .hero-image{
+                width:100%;
+            }
+
+            .cards{
+                grid-template-columns:1fr;
+            }
+        }
+
+        @media(max-width:600px){
+
+            .hero{
+                padding:40px 30px;
+            }
+
+            .about-section{
+                padding:30px;
+            }
+
+            .hero-text h1{
+                font-size:42px;
+                line-height:55px;
+            }
+        }
+        .dashboard-item a{
+            text-decoration:none;
+            color:#333;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <button class="logo-btn"
+                id="menuBtn">
+
+            <img src="logo.png">
+
+            <div class="logo-text">
+
+                Retriva
+
+            </div>
+
+        </button>
+
+        <nav>
+
+            <a href="index.html">Home</a>
+
+            <a href="browse.html">Browse Items</a>
+
+            <a href="lost.html">Report Lost</a>
+
+            <a href="found.html">Report Found</a>
+
+            <a href="about.html">About</a>
+
+        </nav>
+
+        <a href="#"
+           class="login-btn">
+
+            Login
+
+        </a>
+
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <div class="dashboard-panel"
+         id="dashboard">
+
+        <div class="dashboard-logo">
+
+            <img src="logo.png">
+
+        </div>
+
+        <h2>Retriva Dashboard</h2>
+
+        <div class="dashboard-item">
+            <a href="dash.html">
+            Dashboard
+                </a>
+        </div>
+
+         <div class="dashboard-item"
+             onclick="showMessage('Lost Items Opened')">
+            <a href="lostlist.html">
+            Lost Items
+            </a>
+        </div>
+
+        <div class="dashboard-item">
+
+            Found Items
+
+        </div>
+
+        <div class="dashboard-item">
+
+            Notifications
+
+        </div>
+
+        <div class="dashboard-item">
+
+            profile
+
+        </div>
+
+    </div>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+
+                About <span>Retriva</span>
+
+            </h1>
+
+            <p>
+
+                Retriva is a smart Lost & Found platform
+                designed to help people recover their lost
+                belongings quickly and safely. Users can
+                report lost items, upload found items,
+                search nearby reports, and reconnect items
+                with their rightful owners.
+
+            </p>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="logo.png">
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about-section">
+
+        <div class="section-title">
+
+            <h2>Why Retriva?</h2>
+
+            <p>
+
+                Making lost and found easier for everyone
+
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Easy Reporting</h3>
+
+                <p>
+
+                    Users can quickly upload lost or found
+                    items with images, location, and details
+                    in just a few steps.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Community Driven</h3>
+
+                <p>
+
+                    Retriva connects people together to help
+                    return lost belongings without depending
+                    only on traditional methods.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Safe Recovery</h3>
+
+                <p>
+
+                    Users can verify ownership details before
+                    reclaiming items, making the process safer
+                    and more trusted.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- MISSION -->
+
+        <div class="mission">
+
+            <h2>Our Mission</h2>
+
+            <p>
+
+                Our mission is to create a reliable and modern
+                platform where people can recover their lost
+                belongings faster while building a helpful and
+                trustworthy community.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 Retriva | Lost & Found Platform
+
+    </footer>
+
+    <script>
+
+        // DASHBOARD TOGGLE
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const dashboard =
+            document.getElementById("dashboard");
+
+        menuBtn.onclick = function(){
+
+            dashboard.classList.toggle("active");
+
+        }
+
+        // CLOSE WHEN CLICK OUTSIDE
+
+        document.addEventListener("click",
+        function(event){
+
+            if(
+                !dashboard.contains(event.target)
+                &&
+                !menuBtn.contains(event.target)
+            ){
+
+                dashboard.classList.remove("active");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Retriva</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:Arial, sans-serif;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            height:100vh;
+
+            background-image:url("logbc.png");
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+
+        }
+
+        .main-container{
+            text-align:center;
+        }
+
+        .logo{
+            margin-bottom:20px;
+        }
+
+        .logo img{
+            width:90px;
+            border-radius:50%;
+            margin-bottom:10px;
+        }
+
+        .logo h1{
+            color:white;
+            font-size:35px;
+        }
+
+        .login-container{
+
+            width:320px;
+
+            background:rgba(255,255,255,0.95);
+
+            padding:40px 30px;
+
+            border-radius:12px;
+
+            box-shadow:0 0 20px rgba(0,0,0,0.2);
+
+            backdrop-filter:blur(10px);
+
+        }
+
+        .login-container h2{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .login-container input{
+
+            width:100%;
+
+            padding:12px;
+
+            margin-bottom:15px;
+
+            border:1px solid #ccc;
+
+            border-radius:6px;
+
+            outline:none;
+
+            font-size:15px;
+
+        }
+
+        .login-container input:focus{
+            border-color:#2e8b57;
+        }
+
+        .login-container button{
+
+            width:100%;
+
+            padding:12px;
+
+            border:none;
+
+            border-radius:6px;
+
+            background:#2e8b57;
+
+            color:white;
+
+            cursor:pointer;
+
+            font-size:16px;
+
+            transition:0.3s;
+
+        }
+
+        .login-container button:hover{
+            background:#256f46;
+        }
+
+        .signup-link{
+            margin-top:15px;
+            font-size:14px;
+        }
+
+        .signup-link a{
+            text-decoration:none;
+            color:#007bff;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <img src="logo.png">
+
+            <h1>Retriva</h1>
+
+        </div>
+
+        <!-- LOGIN BOX -->
+
+        <div class="login-container">
+
+            <h2>Login to Retriva</h2>
+
+            <input type="text"
+                   placeholder="Username"
+                   id="username">
+
+            <input type="password"
+                   placeholder="Password"
+                   id="password">
+
+            <button onclick="loginUser()">
+                Login
+            </button>
+
+            <div class="signup-link">
+
+                New User?
+
+                <a href="signup.html">
+                    Create Account
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+    async function loginUser() {
+
+        const username =
+            document.getElementById("username").value;
+
+        const password =
+            document.getElementById("password").value;
+
+        if(username === "" || password === "") {
+
+            alert("Please fill all fields!");
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:8080/api/users/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                }
+            );
+
+            const message = await response.text();
+
+            if(response.ok) {
+
+                alert(message);
+
+                localStorage.setItem(
+                    "loggedInUser",
+                    username
+                );
+
+                window.location.href =
+                    "uprofile.html";
+
+            } else {
+
+                alert(message);
+            }
+
+        } catch(error) {
+
+            alert("Server connection failed!");
+            console.error(error);
+        }
+    }
+
+
+    </script>
+
+</body>
+
+</html>

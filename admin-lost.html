@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Retriva Admin - Lost Items</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f7fb;
+}
+
+header{
+background:#111827;
+color:white;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.title{
+font-size:28px;
+font-weight:bold;
+}
+
+.back-btn{
+text-decoration:none;
+background:#2563eb;
+color:white;
+padding:10px 20px;
+border-radius:8px;
+}
+
+.container{
+width:95%;
+max-width:1400px;
+margin:40px auto;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+th{
+background:#2563eb;
+color:white;
+padding:15px;
+text-align:left;
+}
+
+td{
+padding:15px;
+border-bottom:1px solid #e5e7eb;
+}
+
+tr:hover{
+background:#f9fafb;
+}
+
+.status{
+padding:6px 12px;
+border-radius:20px;
+color:white;
+font-size:13px;
+font-weight:bold;
+}
+
+.pending{
+background:#f59e0b;
+}
+
+.approved{
+background:#10b981;
+}
+
+.btn{
+border:none;
+padding:8px 12px;
+margin-right:5px;
+border-radius:6px;
+cursor:pointer;
+color:white;
+}
+
+.view-btn{
+background:#2563eb;
+}
+
+.approve-btn{
+background:#10b981;
+}
+
+.delete-btn{
+background:#ef4444;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="title">
+Retriva Admin
+</div>
+
+<a href="admin.html" class="back-btn">
+Dashboard
+</a>
+
+</header>
+
+<div class="container">
+
+<h1>Lost Item Reports</h1>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Item Name</th>
+
+<th>Reported By</th>
+
+<th>Location</th>
+
+<th>Date</th>
+
+<th>Status</th>
+
+<th>Actions</th>
+
+</tr>
+
+<tr>
+
+<td>LS001</td>
+
+<td>Black Wallet</td>
+
+<td>John Doe</td>
+
+<td>City Mall</td>
+
+<td>30-05-2026</td>
+
+<td>
+<span class="status pending">
+Pending
+</span>
+</td>
+
+<td>
+
+<button class="btn view-btn"
+onclick="viewDetails('Black Wallet','City Mall','Black leather wallet with cards inside')">
+View
+</button>
+
+<button class="btn approve-btn"
+onclick="approveItem(this)">
+Approve
+</button>
+
+<button class="btn delete-btn"
+onclick="deleteItem(this)">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>LS002</td>
+
+<td>Blue Backpack</td>
+
+<td>Sarah</td>
+
+<td>Railway Station</td>
+
+<td>29-05-2026</td>
+
+<td>
+<span class="status approved">
+Approved
+</span>
+</td>
+
+<td>
+
+<button class="btn view-btn"
+onclick="viewDetails('Blue Backpack','Railway Station','Blue school backpack with books')">
+View
+</button>
+
+<button class="btn delete-btn"
+onclick="deleteItem(this)">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function viewDetails(name,location,description){
+
+alert(
+"Item Name: " + name +
+"\n\nLocation: " + location +
+"\n\nDescription: " + description
+);
+
+}
+
+function approveItem(button){
+
+const row =
+button.parentElement.parentElement;
+
+const status =
+row.querySelector(".status");
+
+status.innerText = "Approved";
+
+status.classList.remove("pending");
+
+status.classList.add("approved");
+
+alert("Lost Item Approved");
+
+}
+
+function deleteItem(button){
+
+if(confirm("Delete this report?")){
+
+button.parentElement.parentElement.remove();
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

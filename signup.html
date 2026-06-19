@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Retriva</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+
+            background-image: url("signbc.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .main-container {
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            width: 90px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+            color: #222;
+            font-size: 34px;
+        }
+
+        .signup-container {
+            width: 350px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .signup-container h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .signup-container input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .signup-container input:focus {
+            border-color: #2e8b57;
+        }
+
+        .signup-container button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .signup-container button:hover {
+            background-color: #256f46;
+        }
+
+        .login-link {
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- Logo -->
+        <div class="logo">
+            <img src="logo.png" alt="Retriva Logo">
+            <h1>Retriva</h1>
+        </div>
+
+        <!-- Signup Box -->
+        <div class="signup-container">
+
+            <h2>Create Account</h2>
+
+            <input type="text" placeholder="Full Name" id="name">
+
+            <input type="email" placeholder="Email Address" id="email">
+
+            <input type="text" placeholder="Username" id="username">
+
+            <input type="password" placeholder="Password" id="password">
+
+            <input type="password" placeholder="Confirm Password" id="confirmPassword">
+
+            <button onclick="saveUserData()">Create Account</button>
+
+            <div class="login-link">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+    async function saveUserData() {
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+
+        if(password !== confirmPassword){
+            alert("Passwords do not match");
+            return;
+        }
+
+        const user = {
+            name,
+            email,
+            username,
+            password
+        };
+
+        const response = await fetch(
+            "http://localhost:8080/api/users/register",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type":"application/json"
+                },
+                body: JSON.stringify(user)
+            }
+        );
+
+        const message = await response.text();
+
+        alert(message);
+
+        window.location.href="login.html";
+    }
+
+    </script>
+
+</body>
+
+</html>
